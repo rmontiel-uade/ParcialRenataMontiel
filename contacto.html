@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha Personal</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__brand">
+        <h1>Ficha Personal</h1>
+        <div class="hero__controls">
+          <button class="theme-switch" type="button">Modo oscuro</button>
+          <button class="menu__toggle" aria-expanded="false" aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Navegación principal">
+        <ul class="menu__links" id="navLinks">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="card">
+      <h2>Renata Montiel Sansone</h2>
+      <section class="contacto">
+        <form id="contactoForm" novalidate>
+          <div class="form-group">
+            <label for="nombre">Nombre y apellido</label>
+            <input type="text" id="nombre" name="nombre" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edad">Edad</label>
+              <input type="number" id="edad" name="edad" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="mail">Mail</label>
+              <input type="email" id="mail" name="mail" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="comentario">Comentario</label>
+            <textarea id="comentario" name="comentario" rows="4" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Enviar</button>
+            <button type="button" class="btn" id="btnLimpiar">Borrar</button>
+          </div>
+          <p class="form-success" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="site-footer__item">
+        <img
+          src="img/logouade.jpg"
+          alt="Logo de UADE"
+        />
+      </div>
+      <p class="site-footer__text">Todos los derechos reservados</p>
+      <a
+        class="site-footer__item site-footer__link"
+        href="https://github.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+      >
+        <img
+          src="img/logogithub.jpg"
+          alt="Logo de GitHub"
+        />
+      </a>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"> </script>
+    <script>
+      $(function () {
+        const $body = $("body");
+        const $themeSwitch = $(".theme-switch");
+
+        const updateThemeLabel = () => {
+          const isDark = $body.hasClass("dark-mode");
+          $themeSwitch.text(isDark ? "Modo claro" : "Modo oscuro");
+        };
+
+        $themeSwitch.on("click", function () {
+          $body.toggleClass("dark-mode");
+          updateThemeLabel();
+        });
+
+        updateThemeLabel();
+
+        const $form = $("#contactoForm");
+        const $clear = $("#btnLimpiar");
+        const $fields = $form.find("input, textarea");
+        const $status = $form.find(".form-success");
+
+        const camposCompletos = () =>
+          $fields.toArray().every((field) => $(field).val().trim().length > 0);
+
+        $fields.on("input", function () {
+          $status.text("").removeClass("error");
+        });
+
+        $form.on("submit", function (event) {
+          event.preventDefault();
+          if (!camposCompletos()) {
+            $status.text("Completa todos los campos antes de enviar.").addClass("error");
+            return;
+          }
+          $status.removeClass("error").text("¡Gracias! Tu mensaje fue enviado.");
+          this.reset();
+          setTimeout(() => $status.text(""), 4000);
+        });
+
+        $clear.on("click", () => {
+          $form[0].reset();
+          $status.text("").removeClass("error");
+        });
+      });
+    </script>
+    <script>
+      const toggle = document.querySelector(".menu__toggle");
+      const links = document.querySelector(".menu__links");
+
+      toggle.addEventListener("click", () => {
+        const open = links.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open);
+      });
+    </script>
+    <script>
+      $(function () {
+        const $body = $("body");
+        const $themeSwitch = $(".theme-switch");
+
+        const updateThemeLabel = () => {
+          const isDark = $body.hasClass("dark-mode");
+          $themeSwitch.text(isDark ? "Modo claro" : "Modo oscuro");
+        };
+
+        $themeSwitch.on("click", function () {
+          $body.toggleClass("dark-mode");
+          updateThemeLabel();
+        });
+
+        updateThemeLabel();
+      });
+    </script>
+  </body>
+</html>

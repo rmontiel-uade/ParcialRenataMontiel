@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha Personal</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__brand">
+        <h1>Ficha Personal</h1>
+        <div class="hero__controls">
+          <button class="theme-switch" type="button">Modo oscuro</button>
+          <button class="menu__toggle" aria-expanded="false" aria-controls="navLinks">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Navegación principal">
+        <ul class="menu__links" id="navLinks">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="card">
+      <h2>Renata Montiel Sansone</h2>
+      <section class="card__body">
+        <dl class="card__data">
+          <div>
+            <dt>Legajo:</dt>
+            <dd>1171471</dd>
+          </div>
+          <div>
+            <dt>Carrera:</dt>
+            <dd>Negocios Digitales</dd>
+          </div>
+          <div>
+            <dt>Materia:</dt>
+            <dd>Diseño y desarrollo Web</dd>
+          </div>
+          <div>
+            <dt>Curso:</dt>
+            <dd>16505</dd>
+          </div>
+        </dl>
+        <figure class="card__photo">
+          <img
+            src="img/BB3F25E2-B551-47BA-8A96-6F890537EBA1_1_105_c.jpeg"
+            alt="Retrato de Renata Montiel"
+          />
+        </figure>
+      </section>
+      <div class="card__actions">
+        <a
+          class="btn"
+          href="https://rmontiel-uade.github.io/FanPage/personajes.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Fan Page</a
+        >
+        <a class="btn" href="https://rmontiel-uade.github.io/EntregaFinalLocalComercial/" target="_blank" rel="noopener noreferrer">Local comercial</a>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <div class="site-footer__item">
+        <img
+          src="img/logouade.jpg"
+          alt="Logo de UADE"
+        />
+      </div>
+      <p class="site-footer__text">Todos los derechos reservados</p>
+      <a
+        class="site-footer__item site-footer__link"
+        href="https://github.com/rmontiel-uade/ParcialRenataMontiel"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+      >
+        <img
+          src="img/logogithub.jpg"
+          alt="Logo de GitHub"
+        />
+      </a>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      $(function () {
+        const $body = $("body");
+        const $themeSwitch = $(".theme-switch");
+
+        const updateThemeLabel = () => {
+          const isDark = $body.hasClass("dark-mode");
+          $themeSwitch.text(isDark ? "Modo claro" : "Modo oscuro");
+        };
+
+        $themeSwitch.on("click", function () {
+          $body.toggleClass("dark-mode");
+          updateThemeLabel();
+        });
+
+        updateThemeLabel();
+      });
+    </script>
+    <script>
+      const toggle = document.querySelector(".menu__toggle");
+      const links = document.querySelector(".menu__links");
+
+      toggle.addEventListener("click", () => {
+        const open = links.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open);
+      });
+    </script>
+  </body>
+</html>
